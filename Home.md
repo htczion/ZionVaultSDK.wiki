@@ -476,7 +476,7 @@ Non-zero value of nRet indicates that there was something wrong in that transact
 S9. Zion Main will verify <font color="green">ACCADDR</font> with SrvPub and then decrypt it with TZPriv_x. After user confirms the transaction, the transaction will be signed in TZ and then will be committed to blockchain.
 
 ## 2.5 Get the wallet ID from Zion Vault
-Your wallet App can also get the same wallet ID of Zion Vault through the API “getZionWalletId”. You can use the wallet ID to do seed related operation of Zion Vault by calling ZKMA (please reference to document “Zion Vault Key Management API” for details). For example, you can use the wallet ID to get the crypto wallet address and sign a transaction.
+Your wallet App can also get the same wallet ID of Zion Vault through the API “getZionWalletId”. You can use the wallet ID to do seed related operation of Zion Vault by calling ZKMA (please reference to document “Zion Vault Key Management API” for details). For example, you can use the wallet ID to get the crypto wallet address and sign a transaction.<br>
 Usage：
 ```java
 String result = mService.getZionWalletId();
@@ -507,7 +507,7 @@ In case of Zion Vault has NOT been created before. The dialog will inform user t
 <p align="center"><img src="https://github.com/htczion/ZionVaultSDK/wiki/media/ddca6160ec3d40b4dc6cf43364b59660.jpg" align="middle" width="300"></p>
 
 ## 2.6 Obtain the public key from Zion Vault
-There is a way can retrieve specific crypto currency public key from Zion Vault directly. The public key is a kind of secret information, so please use the method carefully. After related operation done please don't keep the public key in your App space.
+There is a way can retrieve specific crypto currency public key from Zion Vault directly. The public key is a kind of secret information, so please use the method carefully. After related operation done please don't keep the public key in your App space.<br>
 Usage：
 ```java
 String result = mService.getPublicKey(json_payload);
@@ -545,7 +545,7 @@ None 0 value of resultCode means the operation failed：
 </table>
 
 ## 2.7 Sign message
-Zion Vault provides an API that can be used to sign message for Ethereum  blockchain with Zion Vault private key. The message shall be converted to HEX string before to sign it.
+Zion Vault provides an API that can be used to sign message for Ethereum  blockchain with Zion Vault private key. The message shall be converted to HEX string before to sign it.<br>
 Converting the message to HEX string：
 ```java
 public String byteArrayToHex(byte[] a) {  
@@ -600,7 +600,7 @@ None 0 value of resultCode means the operation failed：
 </table>
 
 ## 2.8 Get balance
-You can get the currency balance by calling getBalance API with currency type and public key.
+You can get the currency balance by calling getBalance API with currency type and public key.<br>
 Usage：
 ```java
 String result = mService.getBalance(json_payload);
@@ -638,7 +638,7 @@ None 0 value of resultCode means the operation failed：
 ## 2.9 Specific operation for Stellar
 There are two APIs can be used to manage Stellar token if your App supports Stellar chain.
 ### 2.9.1 Availability of  Stellar token
-Using hasAsset to check the availability  of the stellar token.
+Using hasAsset to check the availability  of the stellar token.<br>
 Usage：
 ```java
 String result = mService.hasAsset(json_payload);
@@ -675,7 +675,7 @@ None 0 value of resultCode means the operation failed：
 </table><br>
 
 ### 2.9.2 Activation of Stellar token
-Using addAsset to request Zion Vault to active the  Stellar token.
+Using addAsset to request Zion Vault to active the  Stellar token.<br>
 Usage：
 ```java
 String result = mService.addAsset(json_payload);
@@ -713,7 +713,7 @@ None 0 value of resultCode means the operation failed：
 </table><br>
 
 ## 2.10 Get property
-For the flexibility of function expansion, Zion Vault SDK provides an API – getProperty that can be used to get more non-sensitive wallet information.  Currently only supports one property – isWalletExist. If your App is tightly coupled with Zion Vault, don’t forget to update your App UI according to the value of isWalletExist when your App is resumed.
+For the flexibility of function expansion, Zion Vault SDK provides an API – getProperty that can be used to get more non-sensitive wallet information.  Currently only supports one property – isWalletExist. If your App is tightly coupled with Zion Vault, don’t forget to update your App UI according to the value of isWalletExist when your App is resumed.<br>
 Usage：
 ```java
 String result = mService.getProperty("isWalletExist");
@@ -728,7 +728,7 @@ if (null != result) {
 ```
 The result string "1" means wallet exist, otherwise wallet doesn't exist.
 ## 2.11 Zion Vault initialization
-Caller App can also to trigger the initialization process of Zion Vault if Zion Vault didn’t be initialized before.  BackToCaller intent is required to let Zion invokes the caller App after wallet has been setup completed.
+Caller App can also to trigger the initialization process of Zion Vault if Zion Vault didn’t be initialized before.  BackToCaller intent is required to let Zion invokes the caller App after wallet has been setup completed.<br>
 Usage：
 ```java
 private String START_ZION_OOBE = "com.htc.wallet.StartZionOOBE";
