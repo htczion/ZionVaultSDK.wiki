@@ -275,8 +275,11 @@ Then you can find the SHA-256 in the output. For example：
 ```bash
 AB:60:AB:0B:EB:C9:A0:68:A0:6A:C2:4A:EF:65:48:2D:90:3C:60:4A:AA:D8:28:D2:D5:C2:D5:66:3B:5F:74:99
 ```
+2.&nbsp;Android permission
+If the exchange application will NOT access to high risky APIs, an alternative way to get the Zion Vault authentication is to grant a dangerous permission permission - com.htc.wallet.permission.ACCESS_ZION by run-time.
+<p align="center"><img src="https://github.com/htczion/ZionVaultSDK/wiki/media/photo_2019-06-11_13-50-13.jpg" align="middle" width="300"></p><br>
 
-2.&nbsp;Binding Zion Vault service
+3.&nbsp;Binding Zion Vault service
 Include IZionWalletServiceAPIs.aidl into your application project, then add binding service code in your application.
 ```java
 //sample code to bind the explicit service.
@@ -304,7 +307,7 @@ private class ZionServiceConnection implements ServiceConnection {
     {}
 };
 ```
-3.&nbsp;Use working thread to invoke Zion Vault service API
+4.&nbsp;Use working thread to invoke Zion Vault service API
 Due to Zion Vault service APIs may call to native code to do some heavy tasks, to prevent from ANR issue, please must use working thread to invoke target function of Zion Vault service.
 ```java
 //Example : create a thread to invoke service API
@@ -505,6 +508,9 @@ The API call will cause Zion Vault popup a dialog to ask use for confirming to s
 <p align="center"><img src="https://github.com/htczion/ZionVaultSDK/wiki/media/1ddb814aff6d230463c0bacff4e4ac44.jpg" align="middle" width="300"></p><br>
 In case of Zion Vault has NOT been created before. The dialog will inform user that the wallet ID is not available because target wallet is not yet created.
 <p align="center"><img src="https://github.com/htczion/ZionVaultSDK/wiki/media/ddca6160ec3d40b4dc6cf43364b59660.jpg" align="middle" width="300"></p>
+NOTE：
+
+ - getZionWalletId is a high risky API, you have to provide the SHA-256 value of your application sign key to HTC. Reference to point 1 of chapter 2.1 for more detail.
 
 ## 2.6 Obtain the public key from Zion Vault
 There is a way can retrieve specific crypto currency public key from Zion Vault directly. The public key is a kind of secret information, so please use the method carefully. After related operation done please don't keep the public key in your App space.<br>
