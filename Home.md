@@ -267,6 +267,7 @@ NOTE：
 # 2. Application based integration
 ## 2.1 Precondition
 1.&nbsp;APIs caller authentication
+
 All Zion Vault exported functions are over Android IPC call. Due to security concern, Zion Vault is responsible for identifying the caller and rejecting all feature calls if the caller is not allowed. Exchange application must provide its SHA-256 value of the application sign key to HTC. You can type following command to find the SHA-256 value of the key that used to sign exchange application：
 ```bash
 keytool -list -v -keystore "your key  store file" -alias "alias name of key store file"
@@ -276,7 +277,8 @@ Then you can find the SHA-256 in the output. For example：
 AB:60:AB:0B:EB:C9:A0:68:A0:6A:C2:4A:EF:65:48:2D:90:3C:60:4A:AA:D8:28:D2:D5:C2:D5:66:3B:5F:74:99
 ```
 2.&nbsp;Android permission
-If the exchange application will NOT access to high risky APIs, an alternative way to get the Zion Vault authentication is to grant a dangerous permission permission - com.htc.wallet.permission.ACCESS_ZION by run-time.
+
+If the exchange application will NOT access to high risky APIs, an alternative way to get the Zion Vault authentication is to grant a dangerous permission  - "com.htc.wallet.permission.ACCESS_ZION" by run-time.
 <p align="center"><img src="https://github.com/htczion/ZionVaultSDK/wiki/media/photo_2019-06-11_13-50-13.jpg" align="middle" width="300"></p><br>
 
 3.&nbsp;Binding Zion Vault service
